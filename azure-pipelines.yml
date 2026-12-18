@@ -7,13 +7,13 @@ pool:
   vmImage: 'ubuntu-latest'
 
 variables:
-  dockerRegistryServiceConnection: 'anrayudu-svc'
+  dockerRegistryServiceConnection: 'saikumar-svc'
   containerRegistry: 'offinregistry.azurecr.io'
-  repository: 'anrayudu-vm'
+  repository: 'saikumar-vm'
   dockerfilepath: '$(Build.SourcesDirectory)/Dockerfile'
   buildContext: '$(Build.SourcesDirectory)'
   tag: '$(Build.BuildId)'
-  azureServiceConnection: 'anand-svc02'
+  
 
 stages:
   # ==========================================
@@ -28,14 +28,11 @@ stages:
         displayName: Docker Build and Push
 
         steps:
-          # Build and Push Docker Image to ACR
-          - task: Docker@2
-            displayName: Build and Push Docker Image
-            inputs:
-              containerRegistry: '$(dockerRegistryServiceConnection)'
-              repository: '$(repository)'
-              command: 'buildAndPush'
-              Dockerfile: '$(dockerfilepath)'
-              buildContext: '$(buildContext)'
-              tags: |
-                $(tag)
+           - task: Docker@2
+             inputs:
+               containerRegistry: 'saikumar-svc'
+               repository: 'saikumar-vm'
+               command: 'buildAndPush'
+               Dockerfile: '$(Build.SourcesDirectory)/Dockerfile'
+               buildContext: '$(Build.SourcesDirectory)'
+               
